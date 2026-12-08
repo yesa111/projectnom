@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Project N.O.M. Algorithmic VFX / Live Action">
+  <title>Algorithmic VFX / Live Action - projectnom</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap");
+    :root { --paper:#fff8f1; --ink:#262044; --soft-ink:#706985; --link:#e53d83; --yellow:#ffe66d; --blue:#65d9df; --max-width:930px; }
+    * { box-sizing:border-box; }
+    body { margin:0; background-color:var(--paper); background-image:radial-gradient(#eaddec 1px, transparent 1px); background-size:18px 18px; color:var(--ink); font:16px/1.65 Arial,Helvetica,sans-serif; }
+    a { color:var(--link); text-decoration-thickness:1px; text-underline-offset:3px; }
+    a:hover { color:#8b2860; }
+    .page { width:min(var(--max-width),calc(100% - 48px)); margin:0 auto; }
+    header { padding:34px 0 24px; border-bottom:2px solid var(--ink); }
+    .name { display:block; width:fit-content; margin:0 auto; text-align:center; }
+    .name img { display:block; width:min(560px,90vw); height:auto; }
+    .category-nav { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:18px; }
+    .category-nav a { display:inline-block; padding:7px 18px; background:var(--yellow); border:2px solid var(--ink); border-radius:999px; box-shadow:4px 4px 0 var(--ink); color:var(--ink); font:700 13px/1 "Manrope",Arial,sans-serif; letter-spacing:.12em; text-decoration:none; text-transform:uppercase; }
+    main { width:min(820px,100%); margin:24px auto 0; padding-bottom:72px; text-align:center; }
+    .intro { max-width:680px; margin:0 auto 28px; color:var(--soft-ink); }
+    main h1 { margin:28px 0 24px; color:#8b2860; font:400 clamp(30px,5vw,52px)/1 "Arial Black",Impact,sans-serif; letter-spacing:.02em; text-transform:uppercase; }
+    .live-action-image { display:block; width:min(560px,75%); height:auto; margin:24px auto; border:2px solid var(--ink); box-shadow:7px 7px 0 var(--ink); }
+    .video-link { display:inline-block; margin-top:12px; padding:12px 24px; background:var(--blue); border:2px solid var(--ink); border-radius:8px; box-shadow:5px 5px 0 var(--ink); color:var(--ink); font:700 16px/1 "Manrope",Arial,sans-serif; letter-spacing:.08em; text-decoration:none; }
+    footer { padding:24px 0 40px; color:var(--soft-ink); font-size:13px; border-top:2px solid var(--ink); }
+    @media (max-width:650px) { .page { width:min(var(--max-width),calc(100% - 32px)); } .live-action-image { width:min(100%,560px); } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="name" href="/" aria-label="Project N.O.M."><img src="https://i.imgur.com/jVyZVef.png" alt="Project N.O.M. logo"></a>
+      <nav class="category-nav" aria-label="Categories">
+        <a href="/">Home</a>
+        <a href="/algorithmic-vfx/">Son of Aladdin</a>
+      </nav>
+    </header>
+    <main>
+      <p class="intro">I’m experimenting with using Algorithmic VFX in live-action footage, exploring how I can adapt the method to real-world filming.</p>
+      <img class="live-action-image" src="https://i.imgur.com/Ft947VQ.png" alt="Algorithmic VFX / Live Action">
+      <a class="video-link" href="https://www.youtube.com/watch?v=V-DyIBe_zog" target="_blank" rel="noopener noreferrer">WATCH VIDEO</a>
+      <img class="live-action-image" src="https://i.imgur.com/vC39Vslh.jpg" alt="Algorithmic VFX live-action experiment">
+      <a class="video-link" href="https://www.youtube.com/watch?v=rB2APnSFHYM" target="_blank" rel="noopener noreferrer">WATCH VIDEO</a>
+    </main>
+    <footer>© Project N.O.M.</footer>
+  </div>
+</body>
+</html>

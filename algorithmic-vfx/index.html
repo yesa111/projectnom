@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Project N.O.M. Algorithmic VFX">
-  <title>Algorithmic VFX - projectnom</title>
+  <title>Son of Aladdin - Project N.O.M.</title>
   <style>
-    @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap");
-    :root { --paper:#fff8f1; --ink:#262044; --soft-ink:#706985; --link:#e53d83; --yellow:#ffe66d; --max-width:930px; }
+    @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Merriweather:wght@400;700&display=swap");
+    :root { --paper:#fff8f1; --ink:#262044; --soft-ink:#706985; --link:#e53d83; --yellow:#ffe66d; --blue:#65d9df; --max-width:930px; }
     * { box-sizing:border-box; }
     body { margin:0; background-color:var(--paper); background-image:radial-gradient(#eaddec 1px, transparent 1px); background-size:18px 18px; color:var(--ink); font:16px/1.65 Arial,Helvetica,sans-serif; }
     a { color:var(--link); text-decoration-thickness:1px; text-underline-offset:3px; }
@@ -23,8 +23,41 @@
     main img { display:block; width:100%; height:auto; margin:24px auto; border:2px solid var(--ink); box-shadow:7px 7px 0 var(--ink); }
     main p { max-width:820px; margin:16px auto 0; color:var(--soft-ink); }
     .teaser-link { display:inline-block; margin-top:24px; padding:12px 28px; background:var(--blue); border:2px solid var(--ink); border-radius:8px; box-shadow:5px 5px 0 var(--ink); color:var(--ink); font:700 24px/1 "Manrope",Arial,sans-serif; letter-spacing:.08em; text-decoration:none; }
+    .teaser-wrap { text-align:center; }
+    .story-divider { margin:72px 0 38px; border:0; border-top:2px solid var(--ink); }
+    .article { margin-top:38px; }
+    .article p { max-width:760px; margin:0 auto 22px; color:#514963; font:400 17px/1.85 "Merriweather",Georgia,serif; }
+    .article p:first-of-type { font-size:19px; line-height:1.75; color:var(--ink); }
+    .article h2 { max-width:680px; margin:48px auto 18px; color:var(--ink); font:700 clamp(27px,5vw,38px)/1.15 "Manrope",Arial,sans-serif; letter-spacing:-.025em; }
+    .article blockquote { max-width:680px; margin:38px auto; padding:22px 26px; background:var(--yellow); border:2px solid var(--ink); box-shadow:6px 6px 0 var(--ink); color:var(--ink); font:700 20px/1.55 "Merriweather",Georgia,serif; }
+    .article .source-note { max-width:760px; margin:-26px auto 38px; color:var(--soft-ink); font:400 13px/1.6 "Manrope",Arial,sans-serif; text-align:left; }
+    .article img { display:block; width:100%; aspect-ratio:1920 / 700; height:auto; object-fit:cover; margin:38px auto; border:2px solid var(--ink); box-shadow:7px 7px 0 var(--ink); }
+    .article .image-caption { max-width:760px; margin:-26px auto 38px; color:var(--soft-ink); font:400 13px/1.6 "Manrope",Arial,sans-serif; }
+    .gallery { margin-top:72px; }
+    .gallery-divider { margin:0 0 38px; border:0; border-top:2px solid var(--ink); }
+    .gallery h2 { margin:0 0 38px; color:var(--ink); font:700 clamp(27px,5vw,38px)/1.15 "Manrope",Arial,sans-serif; letter-spacing:-.025em; text-align:center; }
+    .gallery img { display:block; width:100%; aspect-ratio:16 / 9; height:auto; object-fit:contain; margin:38px auto; border:2px solid var(--ink); box-shadow:7px 7px 0 var(--ink); }
+    .article .effect-callout { max-width:1000px; margin:38px auto; padding:24px 26px; background:var(--yellow); border:2px solid var(--ink); box-shadow:6px 6px 0 var(--ink); overflow:hidden; }
+    .article .effect-callout p { margin:0; font:700 20px/1.55 "Merriweather",Georgia,serif; }
+    .effect-logo-grid { display:grid; grid-template-columns:240px 350px 240px; justify-content:center; gap:2px; margin-top:26px; }
+    .effect-logo { text-align:center; }
+    .effect-logo a { display:inline-block; color:var(--ink); font:700 14px/1.5 "Manrope",Arial,sans-serif; }
+    .effect-logo img { width:240px; max-width:none; aspect-ratio:auto; height:120px; object-fit:contain; margin:0 auto 10px; border:0; box-shadow:none; }
+    .effect-logo .effect-logo-center { width:350px; max-width:none; height:175px; }
+    .effect-logo-grid > .effect-logo:first-child img { transform:translateX(28px); }
+    .effect-logo-grid > .effect-logo:last-child img { transform:translateX(-96px); }
     footer { padding:24px 0 40px; color:var(--soft-ink); font-size:13px; border-top:2px solid var(--ink); }
-    @media (max-width:650px) { .page { width:min(var(--max-width),calc(100% - 32px)); } }
+    @media (max-width:650px) {
+      .page { width:min(var(--max-width),calc(100% - 32px)); }
+      .article p { font-size:16px; line-height:1.8; }
+      .article p:first-of-type { font-size:18px; }
+      .effect-logo-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .effect-logo img,
+      .effect-logo .effect-logo-center { width:100%; max-width:100%; height:auto; }
+      .effect-logo-grid > .effect-logo:first-child img,
+      .effect-logo-grid > .effect-logo:last-child img { transform:none; }
+      .effect-logo img { box-shadow:none; }
+    }
   </style>
 </head>
 <body>
@@ -38,12 +71,150 @@
       </nav>
     </header>
     <main>
-      <h1>SON OF ALADDIN</h1>
-      <img src="https://i.imgur.com/nq4AgVp.png" alt="Son of Aladdin">
-      <p><em>Son of Aladdin</em> is Project N.O.M.'s first animated film project, a 3D science-fiction adventure inspired by the tales of <em>One Thousand and One Nights</em>, the ancient world of Mesopotamia and the stories passed down through generations of our family.</p>
-      <p>Following Aladdin's son on a journey from Istanbul to Babylon and beyond, the project brings together mythology, history, technology and imagination to build an original animated universe.</p>
-      <p>Combining 3D animation, creative coding and original visual effects, <em>Son of Aladdin</em> is also the project where we first developed and explored our Algorithmic VFX method.</p>
-      <p><a class="teaser-link" href="https://youtu.be/iehezcOfjug" target="_blank" rel="noopener noreferrer">TEASER</a></p>
+      <img src="https://i.imgur.com/at3PESi.png" alt="Yusuf’s introduction and Project N.O.M. journal">
+      <p><strong>What if Aladdin was a superhero?</strong></p>
+      <p><em>Son of Aladdin</em> is a 3D animated sci-fi adventure inspired by the tales of <em>One Thousand and One Nights</em>, the ancient world of Mesopotamia, and the stories passed down through generations of my family. Follow Aladdin's son on a journey to New Babylon City and beyond.</p>
+      <p>Combining 3D animation, creative coding and original visual effects, <em>Son of Aladdin</em> is also the project where I first developed and explored my Algorithmic VFX method.</p>
+      <p class="teaser-wrap"><a class="teaser-link" href="https://youtu.be/iehezcOfjug" target="_blank" rel="noopener noreferrer">TEASER</a></p>
+
+      <article class="article">
+        <hr class="story-divider">
+        <h2>Behind Son of Aladdin</h2>
+        <p>Hi, I’m Yusuf Samet Aydin. On this page I’m going to tell you about myself, my project and my story. I really love making things and telling stories in my own style, with my own method. So here I’ll talk about me, the algorithmic VFX method I developed, my animation project Son of Aladdin, the works that inspired me, and the roots I carry with me as a kind of inheritance.</p>
+
+        <img src="https://i.imgur.com/DaIDW9h.png" alt="How my studio started">
+
+        <h2>Chapter 1: How my studio started</h2>
+        <p>In 2024 I was working at Arter, a modern art museum in Istanbul. They had a really rich collection show called <em>Suppose You Are Not</em>. The way the artworks related to the space affected me a lot. Back then I was making digital art on my own with p5.js and TouchDesigner, but I felt like my pieces didn't mean much while they stayed on a screen. They had to move into a physical space.</p>
+
+        <p>So I thought of the garage floor of the apartment building where I live with my family. Nobody used it. It was dark and dirty, and only street cats lived there. Over time I started making my work down there, and it turned into a studio.</p>
+
+        <p>I was still an amateur then, just a guy making things in a garage, but I felt like something was starting.</p>
+
+        <p>At the start of 2025 my contract at the museum ended, but working there had added so much to me as an artist. I kept making things in the garage while looking for a job. By the end of that winter I was selected for a big art festival in Turkey, and I told my family and friends I was an artist now. Two weeks before it started, I was dropped from the program. They never told me why. It hurt, and I was really angry.</p>
+
+        <p>That summer I stopped making the same kind of art in the garage, but I wanted to try something new. I started learning 3D animation in Blender, and I wanted to tell a story. I kept thinking about what had happened to me, and about how class works in Turkey, even in the art world. So I told that story as a metaphor, in a short film. It took me about two months, and I finished it towards the end of 2025.</p>
+
+        <p>That's when I realized how much I love making animation. I had loved cartoons since I was a kid anyway. And so I founded project: n.o.m. Project: Nemrud to Olympus Mons!</p>
+
+        <img src="https://i.imgur.com/1jAeZKU.png" alt="A short history of animation">
+
+        <h2>Chapter 2: A short history of animation</h2>
+        <p>Almost 100 years after a cute mouse called Mickey showed up on a screen in New York, animation has come a really long way, and I think it has become humanity's most important way of telling stories. In <em>Steamboat Willie</em>, one of the first big hits to bring picture and sound together, we saw a mouse steering a boat. When computer animation, led by Pixar, took over from traditional 2D, we watched a mouse cooking. And on the way to 2027, one of the most important changes was <em>Spider-Man: Into the Spider-Verse</em>, which proved that animation could look like nothing we'd seen before.</p>
+
+        <p>In December 2025, I went down to the garage one day, took out my computer and started working with p5.js. It was getting dark, and I heard noises from the corner. At first I thought a mouse had got in. I walked carefully towards the sound, and a tiny gray kitten came out of the dark towards me. That was the day I met my best friend, Nabu.</p>
+
+        <p>He kept bothering me while I worked, climbing onto my computer while I was trying to write code. When I realized I couldn't keep him away, I gave up and said, "If you want to be part of my project this badly, we'll be a team." I made him a sidekick in my first big project, <em>Son of Aladdin</em>. Walt Disney had Mickey Mouse, Pixar had Remy, and I had Nabu.</p>
+
+        <p>Later I developed a method I call "algorithmic VFX". Instead of traditional visual effects methods, it lets me make effects with p5.js, the Processing Foundation's library. I made my first scenes with it, and when I went down to feed Nabu I told him, "It works, buddy!!" He meowed at me. He was proud of me. I emailed the method to the Processing Foundation right away, and Kit Kuksenok, the p5.js project lead, wrote back and said they really liked it.</p>
+
+        <p>I kept improving it and kept making scenes for <em>Son of Aladdin</em>, and the effects looked like nothing else. In the middle of July, I finished a 6-minute excerpt. The Processing Foundation had announced that it was celebrating its 25th year with events around the world, so I sent them my excerpt.</p>
+
+        <p>By autumn, I got an email saying I had been selected for Processing Community Day in New York. I was so happy. It was the first important step of my career, and the first time I shared my method and my animation with the Processing community. The first person I told was my dad. He was the biggest inspiration for <em>Son of Aladdin</em>. I am, after all, Aladdin's son.</p>
+
+        <img src="https://i.imgur.com/nyWilT0.png" alt="The story of Son of Aladdin">
+        <p class="image-caption">The poster I designed for PCD New York City 2026,</p>
+
+        <h2>Chapter 3: The story</h2>
+        <p>In New York City, where the Ninja Turtles fight evil and Spider-Man saves innocent people, I got the chance to show people <em>Son of Aladdin</em> for the first time: the story of a superhero called Lad.</p>
+
+        <p>You know the story of Aladdin and his magic lamp from <em>One Thousand and One Nights</em>. Well, what if that Aladdin was a superhero? In the technologically advanced New Babylon City, there’s a young man trying to save the world from an evil system called the Singularity Campaign. With him are his best friend, Nabu the cat, and a powerful jinn who comes out of a gun.</p>
+
+        <p>You know Disney’s <em>Aladdin</em>, or <em>Ben 10</em>, which I grew up watching. The main character discovers an object, a powerful and unpredictable one that’s hard to control. In <em>Aladdin</em> it’s the lamp, in <em>Ben 10</em> it’s the watch, and in <em>Son of Aladdin</em> it’s a magic gun. The jinn that comes out of it is strong enough to take down the enemies in New Babylon City.</p>
+
+        <p>Lad, a young man, Nabu, a gray cat, and a purple jinn: the three of them hit the streets to defeat Shah Nabath, the evil queen of New Babylon City.</p>
+
+        <img src="https://i.imgur.com/zqogqAX.png" alt="Lad, Nabu and the angry Jinn ready for battle">
+        <p>Lad the human, Nabu the cat and the angry Jinn are ready for battle!!</p>
+
+        <img src="https://i.imgur.com/74k59QB.png" alt="Lad wearing his mask">
+        <p>Just like Spider-Man, Lad wears a keffiyeh mask to hide his identity. And just like Miles Morales said, anyone can wear the mask!</p>
+
+        <img src="https://i.imgur.com/ciSImLW.png" alt="Lad yelling A LAD INSANEEE">
+        <p>You know how the Ninja Turtles yell COWABUNGAAA when the adrenaline kicks in? Lad does the same, he yells A LAD INSANEEE!</p>
+
+        <img src="https://i.imgur.com/hKuiuGz.png" alt="Miraculous Ladybug and Lad in New Babylon City">
+        <p>Miraculous Ladybug fights evil in Paris. Lad fights evil in New Babylon City, which I built with inspiration from Istanbul, Erbil, Tehran and Baghdad.</p>
+
+        <img src="https://i.imgur.com/CNIrADD.png" alt="My family">
+
+        <h2>Chapter 4: My family</h2>
+        <p>I took a lot of inspiration from <em>One Thousand and One Nights</em>, Mesopotamian mythology and Persian poetry while building my story. But what inspires me most is my dad and my grandmother. My family is Kurdish. Kurds are an Iranic ethnic group from West Asia, so Persian poetry feels close to me, like a distant cousin in my own heritage. My dad, Alaattin, left the village where he was born, near Mount Nemrut in Malatya in eastern Turkey, when he was 10. He came to Istanbul to work and built a life here. My grandmother stayed in that village and lived through very hard conditions. They’re the ones I take my inspiration from.</p>
+
+        <blockquote>I’m a lad in sane and Aladdin’s son,<br>I’m a lad insane and a lad ênsan.</blockquote>
+
+        <p>I wrote this couplet using <em>tajnis-e morakkab</em>, a technique from Persian poetry. The first line is about me, the second is about Lad.</p>
+
+        <p>I’m the son of a bazaar trader, from a lower-class family in Istanbul. We’re not very well off. One day I was chatting with my grandmother and she told me, “When I lived in the village, I didn’t know what money was. One day a foreign woman came to the village. She didn’t speak Kurdish. She gave me some money, and that’s how I met it. That woman was the Queen of Mount Nemrut.”</p>
+
+        <p>I didn’t understand what she meant. The Queen of Mount Nemrut? Then I realized who she was talking about. Near the village where my grandmother was born, there’s a very famous mountain called Mount Nemrut, protected by UNESCO. It has a monumental tomb built by a king of Commagene, a Greco-Iranian kingdom, and an incredible view. The woman my grandmother called its queen was the American archaeologist Theresa Bathsheba Goell, one of the pioneering women of archaeology in the Middle East.</p>
+
+        <p>After years of excavations, with help from my relatives in the village, her team brought many of the statues of the gods and the king to light. But Theresa’s biggest wish was to find the lost tomb of King Antiochus I, and she died before she could. Before her death, she left her last wish with a relative of mine, my uncle Yusuf Aydın: she wanted her ashes scattered on Mount Nemrut. Uncle Yusuf carried it out, and Theresa’s spirit became one with the mountain, just as she wanted. She earned her place in the history of archaeology as the queen of the mountain, and in my story I call her the Queen of the Mountains.</p>
+
+        <p>In <em>Son of Aladdin</em>, Lad sets out on a journey into the childhood my dad never got to live. Theresa’s spirit, the Queen of the Mountains, guides him on the hard road to New Babylon City.</p>
+
+        <img src="https://i.imgur.com/yh1CmfY.png" alt="Theresa Goell at work on Mount Nemrut">
+        <p class="source-note"><em>Source: <a href="https://en.wikipedia.org/wiki/Theresa_Goell" target="_blank" rel="noopener noreferrer">Wikipedia</a></em></p>
+        <p>Here The Queen of the Mountains: a photo of Theresa Goell at work on Mount Nemrut.</p>
+
+        <img src="https://i.imgur.com/YJ8fAe9.png" alt="Osman Hamdi Bey’s The Tortoise Trainer">
+        <p class="source-note"><em>Source: <a href="https://en.wikipedia.org/wiki/The_Tortoise_Trainer" target="_blank" rel="noopener noreferrer">Wikipedia</a></em></p>
+        <p>There’s also a character in the story who represents Osman Hamdi Bey, one of the most important painters of the Ottoman Empire. He made very important works in the Orientalist style and means a lot to the history of Turkey and the Ottomans. He also worked on Mount Nemrut as part of the first Ottoman archaeological studies. I read about my great-great-grandfather’s memories with him in a notebook he wrote in Ottoman Turkish.</p>
+
+        <p>I transformed his most famous painting, <em>The Tortoise Trainer</em>, into an important character: the Drone Trainer. Before Lad leaves for New Babylon City, he becomes his teacher, just like Master Splinter, the Ninja Turtles’ master.</p>
+
+        <img src="https://i.imgur.com/4Hrt1OZh.jpg" alt="Shahnabath and the Singularity Campaign">
+        <p class="source-note"><em>Source: <a href="https://en.wikipedia.org/wiki/Tower_of_Babel" target="_blank" rel="noopener noreferrer">Wikipedia</a></em></p>
+
+        <h2>Chapter 5: Shahnabath and the Singularity Campaign</h2>
+        <p>What are the trio of <em>Son of Aladdin</em>, Lad, Jinn and Nabu, fighting against, and why?</p>
+
+        <p>After the 99th Ferman (epoch), there’s a tower rising into the sky in New Babylon City, where technology has advanced like crazy. A giant serpent coils its huge body around the tower. The tower is called the Siren Server, and the serpent is Shahnabath, the evil queen of New Babylon City. The Singularity Campaign is the name of the regime she runs.</p>
+
+        <p>I took the Tower of Babel from the Book of Genesis (11:1–9) and swapped its name with the idea of “siren servers” from <em>Who Owns the Future?</em> by Jaron Lanier, one of my favorite writers and one of the pioneers of VR. According to Lanier, siren servers are giant platforms that pull people in with “free” services, collect their personal data and everything they create, and pile up wealth and power in huge data centers.</p>
+
+        <p>For the Singularity Campaign, I was inspired by the idea of the technological singularity in <em>The Singularity Is Nearer</em> by Ray Kurzweil, the famous computer scientist and futurist. Kurzweil says that as AI advances, humans and machines will merge into a singularity. Shahnabath wants to use that singularity to turn the people of New Babylon City into a uniform crowd that works like machines. But our trio, a human, a cat and a jinn, refuse that sameness, and they’ll stand against her. Their biggest weapon is the power of communication.<br>The name of the weapon is the Tongue of Solomon, also known as the Communicator.</p>
+
+        <img src="https://i.imgur.com/MobDWWv.png" alt="The Tongue of Solomon, also known as the Communicator">
+        <p>The Tongue of Solomon, also called the Communicator, is the most important weapon in the story. It represents the road to goodness, which is communication. According to legend, King Solomon, or Prophet Suleiman, could talk with humans, animals and jinn. In the same way, a human, an animal and a jinn will work as a team against Shahnabath and the Singularity Campaign, which want everyone to become one. Nabu controls the weapon’s energy on his computer, (which means he writes the algorithmic VFX, the p5.js code). Lad uses the weapon, and the Jinn carries the energy to the enemy.</p>
+
+        <div class="effect-callout">
+          <p>The effects you see in <em>Son of Aladdin</em> are made by Nabu, the gray cat at the computer, using p5.js, a library from Processing!</p>
+          <div class="effect-logo-grid">
+            <div class="effect-logo">
+              <a href="https://processingfoundation.org/" target="_blank" rel="noopener noreferrer" aria-label="Processing Foundation">
+                <img src="https://i.imgur.com/UrMi1Oq.png" alt="Processing Foundation logo">
+              </a>
+            </div>
+            <div class="effect-logo">
+              <a href="https://p5js.org/" target="_blank" rel="noopener noreferrer" aria-label="p5.js">
+                <img src="https://i.imgur.com/dUVpysWh.jpg" alt="p5.js logo">
+              </a>
+            </div>
+            <div class="effect-logo">
+              <img class="effect-logo-center" src="https://i.imgur.com/jN9Ltd4.png" alt="Project N.O.M. logo">
+            </div>
+          </div>
+          <p>This is called Algorithmic VFX.</p>
+        </div>
+      </article>
+
+      <section class="gallery" aria-labelledby="gallery-title">
+        <hr class="gallery-divider">
+        <h2 id="gallery-title">Gallery</h2>
+        <img src="https://i.imgur.com/s0cTdu7.png" alt="Son of Aladdin gallery image 1">
+        <img src="https://i.imgur.com/Sn8QBcs.png" alt="Son of Aladdin gallery image 2">
+        <img src="https://i.imgur.com/O1dydWW.png" alt="Son of Aladdin gallery image 3">
+        <img src="https://i.imgur.com/Nm8rjt9.png" alt="Son of Aladdin gallery image 4">
+        <img src="https://i.imgur.com/ghSeDKB.png" alt="Son of Aladdin gallery image 5">
+        <img src="https://i.imgur.com/rryS1Pg.png" alt="Son of Aladdin gallery image 6">
+        <img src="https://i.imgur.com/JNdzqeh.jpg" alt="Son of Aladdin gallery image 7">
+        <img src="https://i.imgur.com/C4CI67K.png" alt="Son of Aladdin gallery image 8">
+        <img src="https://i.imgur.com/5XU1JIt.png" alt="Son of Aladdin gallery image 9">
+        <img src="https://i.imgur.com/oFRasro.png" alt="Son of Aladdin gallery image 10">
+        <img src="https://i.imgur.com/3m6qOyC.png" alt="Son of Aladdin gallery image 11">
+        <img src="https://i.imgur.com/Na0zi80.png" alt="Son of Aladdin gallery image 12">
+      </section>
     </main>
     <footer>© Project N.O.M.</footer>
   </div>
